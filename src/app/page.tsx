@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 const page = async () => {
-  const newsDataResult = (await server_query_function(`
+  const newsQuery = `
     query {
       newsEvents(orderBy: updatedAt_DESC, first: 20) {
         id
@@ -30,7 +30,7 @@ const page = async () => {
         }
       }
     }
-  `)) as any;
+  `;
 
   const query = `query MyQuery {
   imageGalleries(orderBy: createdAt_DESC, first: 12) {
@@ -95,7 +95,10 @@ const page = async () => {
 `;
 
   try {
-    const response = (await server_query_function(query)) as any;
+    const [newsDataResult, response] = (await Promise.all([
+      server_query_function(newsQuery),
+      server_query_function(query),
+    ])) as [any, any];
     const homeData = response?.haldwaniHomes?.[0];
     const newsData = newsDataResult?.newsEvents || [];
     const imageGalleryData = response?.imageGalleries || [];

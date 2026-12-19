@@ -19,16 +19,29 @@ export async function server_query_function(query: any, variables?: any) {
   const token = process.env.HYGRAPH_TOKEN;
   const headers = token ? { Authorization: `Bearer ${token}` } : undefined;
 
-  try {
-    const response = await request(endpoint!, query, variables, headers);
-    return response;
-  } catch (error: any) {
-    console.error("❌ Hygraph Query Error:", {
-      message: error.message,
-      status: error.response?.status,
-      errors: error.response?.errors,
-    });
-    throw new Error(`Failed to fetch from Hygraph: ${error.message || "Unknown error"}`);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await request(endpoint!, query, variables, headers);
+      return response;
+    } catch (error: any) {
+      const isNetworkError = !error?.response?.status;
+      if (isNetworkError && attempt === 0) {
+        continue;
+      }
+
+      const details = {
+        name: error?.name,
+        message: error?.message || String(error),
+        code: error?.code ?? error?.cause?.code,
+        status: error?.response?.status,
+        errors: error?.response?.errors ?? error?.errors,
+        cause: error?.cause?.message ?? error?.cause,
+      };
+      console.error("❌ Hygraph Query Error:", details);
+      throw new Error(
+        `Failed to fetch from Hygraph: ${details.message || details.code || "Unknown error"}`
+      );
+    }
   }
 }
 
