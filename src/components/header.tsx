@@ -7,23 +7,23 @@ import Nav from "./nav";
 
 const Header = () => {
   return (
-    <header
-      className={`${poppins.className}  mx-auto px-3 lg:px-10 py-1 flex justify-between items-center font-medium`}
-    >
-      <Link href={"/"}>
-        <Image
-          src={"/assets/image/logo.jpg"}
-          alt="logo"
-          width={400}
-          height={100}
-          unoptimized={true}
-          className="object-cover"
-        />
-      </Link>
+    <header className={`${poppins.className} bg-white border-b border-slate-100`}>
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 lg:px-8">
+        <Link href="/" className="shrink-0">
+          <Image
+            src="/assets/image/logo.jpg"
+            alt="Beersheba School Haldwani"
+            width={260}
+            height={70}
+            unoptimized={true}
+            className="h-auto w-[190px] sm:w-[225px] object-contain"
+          />
+        </Link>
 
-      <MobileNav />
+        <MobileNav />
 
-      <Nav />
+        <Nav />
+      </div>
     </header>
   );
 };

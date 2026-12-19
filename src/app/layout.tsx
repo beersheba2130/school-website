@@ -57,14 +57,6 @@ export default async function RootLayout({
         <EventPopup event={latestEvent} />
         <StickyButtons />
         <Footer />
-        <div className="p-5">
-          <p className={`${poppins.className} text-center font-medium`}>
-            @Copyright 2023 All Rights Reserved
-          </p>
-          <p className={`${poppins.className} text-center font-medium`}>
-            <Link href={"https://preettech.com/"}>Developed by Preet Tech</Link>
-          </p>
-        </div>
         <GoogleTM />
 
       </body>

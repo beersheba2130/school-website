@@ -11,7 +11,7 @@ const IconCard = () => {
       </div>
       <div className="bg-[#3B2565] shadow-lg flex-col p-5 rounded-xl flex justify-center items-center">
         <BookMarked size={60} className="text-white" />
-        <p className="text-lg text-white font-semibold mt-3 md:mt-5">{47}+</p>
+        <p className="text-lg text-white font-semibold mt-3 md:mt-5">{new Date().getFullYear() - 1977}+</p>
         <p className="text-white">Years of Excellence</p>
       </div>
       <div className="bg-white shadow-lg flex-col p-5 rounded-xl flex justify-center items-center">
