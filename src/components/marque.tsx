@@ -5,7 +5,7 @@ const Marque = () => {
   const text = "Online Registration Open for 2027-28";
 
   return (
-    <div className="bg-[#3B2565] text-white py-2 text-xs md:text-sm font-bold uppercase tracking-widest overflow-hidden whitespace-nowrap">
+    <div className="bg-[#3B2565] text-[#FFD700] py-2 text-xs md:text-sm font-bold uppercase tracking-widest overflow-hidden whitespace-nowrap">
       <Link href={"/registeration"}>
         <div className="animate-marquee flex w-max gap-10">
           <span>{text}</span>
