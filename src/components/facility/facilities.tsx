@@ -13,7 +13,7 @@ const FACILITIES = [
   {
     id: "labs",
     title: "Laboratory",
-    description: "State-of-the-art science labs equipped with modern instruments and apparatus, allowing students to conduct experiments and develop practical skills in Physics, Chemistry, and Biology.",
+    description: "Dedicated science labs equipped with instruments and apparatus, allowing students to conduct experiments and develop practical skills in Physics, Chemistry, and Biology.",
     image: "/assets/image/lab-bg.jpg",
   },
   {
@@ -38,54 +38,52 @@ const FACILITIES = [
 
 const Facilities = () => {
   return (
-    <section className="py-12 px-5 lg:px-16 bg-slate-50">
+    <section className="bg-gradient-to-b from-[#FDFBFF] via-[#F9F6FF] to-[#FDFBFF] py-14 px-5 lg:px-16 lg:py-20">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-[#3B2565] relative inline-block">
+        <div className="text-center mb-14">
+          <span className="mx-auto mb-3 block h-1 w-10 rounded-full bg-[#E8524B]" />
+          <h1 className="text-3xl md:text-5xl font-extrabold text-[#3B2565] tracking-tight">
             Our School Facilities
-            <span className="block h-1 w-24 bg-[#DB2F2F] mx-auto mt-3"></span>
           </h1>
-          <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
+          <p className="text-slate-600 mt-4 max-w-2xl mx-auto text-sm md:text-base">
             Explore the modern facilities we offer to enhance the learning
             experience of our students
           </p>
         </div>
 
-        {FACILITIES.map((facility, index) => (
-          <div
-            key={facility.id}
-            className="bg-white rounded-xl shadow-lg overflow-hidden mb-16 transition-transform hover:scale-[1.01]"
-          >
+        <div className="space-y-10">
+          {FACILITIES.map((facility, index) => (
             <div
-              className={`grid grid-cols-1 lg:grid-cols-2 gap-8 ${index % 2 === 0 ? "" : "lg:flex-row-reverse"
-                }`}
+              key={facility.id}
+              className="bg-white rounded-3xl border border-[#EBE4F9] shadow-sm overflow-hidden transition-shadow hover:shadow-lg"
             >
-              <div className={`${index % 2 === 0 ? "order-1" : "lg:order-2"}`}>
-                <div className="relative h-[350px] overflow-hidden">
-                  <Image
-                    src={facility.image}
-                    alt={facility.title}
-                    width={700}
-                    height={400}
-                    priority={index < 2}
-                    className="w-full h-full object-cover transition-transform hover:scale-105 duration-500"
-                  />
+              <div className="grid grid-cols-1 lg:grid-cols-2">
+                <div className={`${index % 2 === 0 ? "order-1" : "lg:order-2"}`}>
+                  <div className="relative h-[300px] lg:h-[380px] overflow-hidden bg-slate-100">
+                    <Image
+                      src={facility.image}
+                      alt={facility.title}
+                      width={700}
+                      height={450}
+                      priority={index < 2}
+                      className="w-full h-full object-cover transition-transform hover:scale-105 duration-500"
+                    />
+                  </div>
                 </div>
-              </div>
-              <div
-                className={`flex justify-center flex-col p-6 lg:p-8 ${index % 2 === 0 ? "order-2" : "lg:order-1"
-                  }`}
-              >
-                <div className="border-l-4 border-[#DB2F2F] pl-4 mb-4">
-                  <Heading2 title={facility.title} />
+                <div
+                  className={`flex justify-center flex-col p-7 lg:p-12 ${index % 2 === 0 ? "order-2" : "lg:order-1"
+                    }`}
+                >
+                  <span className="mb-3 block h-1 w-10 rounded-full bg-[#E8524B]" />
+                  <Heading2 title={facility.title} className="!text-2xl md:!text-3xl font-extrabold mb-4" />
+                  <p className="text-sm md:text-base leading-relaxed text-slate-600">
+                    {facility.description}
+                  </p>
                 </div>
-                <p className="text-sm md:text-base leading-relaxed text-gray-600">
-                  {facility.description}
-                </p>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

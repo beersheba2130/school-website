@@ -1,8 +1,6 @@
 import { poppins } from "@/utils/font";
 import Image from "next/image";
 import React from "react";
-import Heading from "./heading";
-import ShortDesc from "./shortDesc";
 
 type props = {
   source: string;
@@ -12,24 +10,27 @@ type props = {
 
 const Banner = ({ source, title, description }: props) => {
   return (
-    <section className=" relative h-52 md:h-72 bg-primary text-white">
+    <section
+      className={`${poppins.className} relative h-56 overflow-hidden bg-[#2D2047] text-white md:h-72`}
+    >
       <Image
         src={source}
-        width={1200}
-        height={600}
-        alt="banner"
+        fill
+        alt={title}
         priority
-        className="w-full object-cover h-52 md:h-72"
+        className="object-cover"
       />
 
-      <div className="absolute w-full h-full bg-gradient-to-r from-[#3B2565] to-[#774ACB]/30 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center flex justify-center lg:justify-evenly items-center">
-        <div>
-          <Heading title={title} />
-          <ShortDesc description={description} />
-        </div>
-        <div className="hidden lg:block"></div>
-        <div className="hidden lg:block"></div>
-        <div className="hidden lg:block"></div>
+      <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#2D2047]/75 px-4 text-center">
+        <span className="mb-3 block h-1 w-10 rounded-full bg-[#E8524B]" />
+        <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
+          {title}
+        </h1>
+        {description && (
+          <p className="mt-3 max-w-xl text-sm font-medium text-white/85 sm:text-base">
+            {description}
+          </p>
+        )}
       </div>
     </section>
   );

@@ -7,9 +7,10 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import Image from "next/image";
-import Heading2 from "../heading2";
 import Link from "next/link";
 import { getOptimizedImage } from "@/utils/image-optimization";
+import { poppins } from "@/utils/font";
+import { ArrowRight } from "lucide-react";
 
 type EventsProps = {
   blogs: Blog[];
@@ -18,91 +19,109 @@ type EventsProps = {
 
 const Events = ({ blogs, events }: EventsProps) => {
   return (
-    <section className="py-8 lg:py-16 xl:py-20 container bg-gradient-to-br from-[#FDFCFE] via-[#F5F1FF] to-[#F1EAFF] rounded-[2.5rem] my-8 lg:my-12 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 px-6 lg:px-16 border border-purple-100 shadow-xl relative overflow-hidden">
-      {/* Decorative background element */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-purple-200/20 blur-3xl rounded-full -mr-32 -mt-32" />
-      <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-200/10 blur-3xl rounded-full -ml-32 -mb-32" />
-
-      <div className="flex flex-col items-center lg:items-start text-center lg:text-left relative z-10">
-        <div className="flex items-center gap-3 mb-6 lg:mb-8">
-            <div className="w-2 h-8 bg-[#3B2565] rounded-full" />
-            <Heading2 title="Latest News" className="!text-2xl lg:!text-3xl" />
-        </div>
-        
-        <div className="w-full max-w-[340px] sm:max-w-md lg:max-w-none relative group h-full flex flex-col justify-between">
-          <Carousel opts={{ align: "start", loop: true }} className="w-full mb-4 lg:mb-0">
-            <CarouselContent className="h-full">
-              {blogs.map((blog) => (
-                <CarouselItem className="basis-full h-full" key={blog?.id}>
-                  <div className="bg-white rounded-[2rem] overflow-hidden shadow-lg border border-purple-50 h-full group/card transition-all duration-300 hover:shadow-2xl hover:border-purple-200 flex flex-col">
-                    <div className="relative aspect-[16/9] overflow-hidden shrink-0">
-                      <Image
-                        src={getOptimizedImage(blog?.mainImage?.url, { width: 1200, height: 800, fit: "max" })}
-                        alt={blog?.title}
-                        fill
-                        className="object-contain transition-transform duration-700 group-hover/card:scale-105 bg-gray-50"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity" />
-                    </div>
-
-                    <div className="p-5 lg:p-6 space-y-2 flex-1 flex flex-col justify-center">
-                       <Link href={`/blog/${blog?.slug}`} className="inline-block">
-                        <h3 className="text-[#3B2565] text-lg lg:text-xl font-extrabold tracking-tight leading-snug group-hover/card:text-[#E74040] transition-colors line-clamp-2">
-                          {blog?.title}
-                        </h3>
-                      </Link>
-                      <p className="text-gray-500 text-sm line-clamp-2 font-medium leading-relaxed">
-                        {blog?.shortDesc}
-                      </p>
-                    </div>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 flex gap-2 z-20">
-               <CarouselPrevious className="static translate-x-0 translate-y-0 h-9 w-9 lg:h-10 lg:w-10 border-purple-100 text-[#3B2565] hover:bg-[#3B2565] hover:text-white transition-all shadow-sm" />
-               <CarouselNext className="static translate-x-0 translate-y-0 h-9 w-9 lg:h-10 lg:w-10 border-purple-100 text-[#3B2565] hover:bg-[#3B2565] hover:text-white transition-all shadow-sm" />
+    <section
+      className={`${poppins.className} bg-gradient-to-b from-[#EDE6FA] to-[#E2D8F6] py-16 lg:py-24`}
+    >
+      <div className="mx-auto max-w-7xl px-4 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* Left Column - News & Events Carousel */}
+          <div className="lg:col-span-7">
+            <div className="mb-6 flex items-center justify-between">
+              <h2 className="text-2xl font-extrabold tracking-tight text-[#3B2565] sm:text-3xl">
+                News &amp; Events
+              </h2>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-[#3B2565] transition-colors hover:text-[#E8524B]"
+              >
+                View All
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
-          </Carousel>
-        </div>
-      </div>
 
-      <div className="flex flex-col items-center lg:items-start text-center lg:text-left mt-12 lg:mt-0 relative z-10">
-        <div className="flex items-center gap-3 mb-6 lg:mb-8">
-            <div className="w-2 h-8 bg-[#E74040] rounded-full" />
-            <Heading2 title="Upcoming Events" className="!text-2xl lg:!text-3xl" />
-        </div>
+            <Carousel opts={{ align: "start", loop: true }} className="w-full">
+              <CarouselContent className="-ml-4">
+                {blogs.map((blog) => (
+                  <CarouselItem
+                    className="pl-4 basis-full sm:basis-1/2"
+                    key={blog?.id}
+                  >
+                    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/80 bg-white shadow-sm transition-shadow hover:shadow-lg">
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-50">
+                        <Image
+                          src={getOptimizedImage(blog?.mainImage?.url, {
+                            width: 800,
+                            height: 500,
+                            fit: "max",
+                          })}
+                          alt={blog?.title}
+                          fill
+                          className="object-contain bg-slate-50 transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
 
-        <div className="w-full max-w-[340px] sm:max-w-md lg:max-w-none h-full">
-          <div className="rounded-[2rem] bg-white/70 backdrop-blur-md h-[400px] lg:h-[420px] w-full overflow-y-auto shadow-xl border border-purple-50 p-4 lg:p-5 scrollbar-thin scrollbar-thumb-purple-200 scrollbar-track-transparent">
-            {events?.length > 0 ? (
-              events.map((event, index) => (
-                <div key={event?.id} className="group mb-4 last:mb-0">
-                  <div className="flex items-center gap-4 p-3 bg-white/50 hover:bg-white transition-all duration-300 rounded-[1.25rem] border border-transparent hover:border-purple-100 hover:shadow-md">
-                    <div className="bg-gradient-to-br from-[#3B2565] to-[#2a1a4a] w-16 h-16 lg:w-20 lg:h-20 rounded-2xl flex flex-col justify-center items-center shrink-0 shadow-lg group-hover:scale-105 transition-transform duration-300">
-                      <span className="text-white text-xl lg:text-2xl font-black block leading-none">
-                        {event?.day?.split(' ')[0]}
-                      </span>
-                      <span className="text-white/60 text-[8px] lg:text-[10px] uppercase font-bold tracking-widest mt-0.5 block">
-                        {event?.day?.split(' ')[1] || 'DATE'}
-                      </span>
+                      <div className="flex flex-1 flex-col justify-between p-5">
+                        <div>
+                          <Link href={`/blog/${blog?.slug}`}>
+                            <h3 className="line-clamp-2 text-base font-bold leading-snug text-[#3B2565] transition-colors group-hover:text-[#E8524B]">
+                              {blog?.title}
+                            </h3>
+                          </Link>
+                          <p className="mt-1.5 text-xs font-medium text-slate-400">
+                            Beersheba Haldwani
+                          </p>
+                        </div>
+
+                        <Link
+                          href={`/blog/${blog?.slug}`}
+                          className="mt-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#E8524B] hover:underline"
+                        >
+                          Read More
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
                     </div>
-                    <div className="flex-1 pr-2">
-                      <p className="text-[#3B2565] text-sm lg:text-base font-bold leading-tight group-hover:text-[#E74040] transition-colors line-clamp-2">
-                        {event?.eventName}
-                      </p>
-                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+
+              <div className="mt-6 flex items-center justify-center gap-3">
+                <CarouselPrevious className="static h-10 w-10 translate-x-0 translate-y-0 border-white bg-white text-[#3B2565] shadow-sm hover:bg-[#3B2565] hover:text-white" />
+                <CarouselNext className="static h-10 w-10 translate-x-0 translate-y-0 border-white bg-white text-[#3B2565] shadow-sm hover:bg-[#3B2565] hover:text-white" />
+              </div>
+            </Carousel>
+          </div>
+
+          {/* Right Column - Upcoming Events */}
+          <div className="lg:col-span-5">
+            <h2 className="mb-6 text-2xl font-extrabold tracking-tight text-[#3B2565] sm:text-3xl">
+              Upcoming Events
+            </h2>
+
+            <div className="max-h-[420px] space-y-3 overflow-y-auto rounded-2xl border border-white/80 bg-white p-5 shadow-sm">
+              {events?.length > 0 ? (
+                events.map((event) => (
+                  <div
+                    key={event?.id}
+                    className="flex items-center gap-4 rounded-xl border border-slate-100 bg-slate-50/60 px-4 py-3.5 transition-colors hover:border-[#EBE4F9] hover:bg-[#F9F6FF]"
+                  >
+                    <span className="shrink-0 rounded-full bg-[#F8EF2E] px-3.5 py-1.5 text-center text-xs font-bold text-[#3B2565]">
+                      {event?.day || "DATE"}
+                    </span>
+                    <p className="line-clamp-2 text-sm font-bold leading-snug text-[#3B2565]">
+                      {event?.eventName}
+                    </p>
+                  </div>
+                ))
+              ) : (
+                <div className="flex h-48 items-center justify-center text-center text-sm italic text-slate-400">
+                  <div>
+                    <p>No upcoming events</p>
+                    <p className="mt-1 text-xs">Check back later for updates</p>
                   </div>
                 </div>
-              ))
-            ) : (
-              <div className="h-full flex items-center justify-center p-6 text-gray-400 italic">
-                <div className="text-center">
-                    <p>No upcoming events</p>
-                    <p className="text-xs mt-1">Check back later for updates</p>
-                </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
       </div>

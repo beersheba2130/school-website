@@ -21,12 +21,12 @@ const Academics = () => {
       <div className="max-w-6xl mx-auto">
         <Tabs defaultValue="early-years" className="w-full">
           <div className="flex md:justify-center mb-10 overflow-x-auto pb-4 lg:pb-0 scrollbar-hide px-4">
-            <TabsList className="bg-gray-100 p-1 lg:p-1.5 rounded-2xl flex h-auto gap-1 border border-gray-200 shrink-0 min-w-max">
+            <TabsList className="bg-[#F1ECFB] p-1.5 rounded-full flex h-auto gap-1 border border-[#EBE4F9] shrink-0 min-w-max">
               {["early-years", "elementry-school", "middle-school", "high-school", "examination"].map((v) => (
                 <TabsTrigger 
                    key={v}
                    value={v} 
-                   className="px-6 lg:px-8 py-2.5 lg:py-3 rounded-[0.9rem] lg:rounded-xl data-[state=active]:bg-[#3B2565] data-[state=active]:text-white transition-all duration-300 font-bold text-[10px] lg:text-sm whitespace-nowrap min-w-max"
+                   className="px-6 lg:px-8 py-2.5 lg:py-3 rounded-full text-[#3B2565] data-[state=active]:bg-[#3B2565] data-[state=active]:text-white transition-all duration-300 font-bold text-[10px] lg:text-xs tracking-wider whitespace-nowrap min-w-max"
                 >
                   {v.replace("-", " ").toUpperCase()}
                 </TabsTrigger>

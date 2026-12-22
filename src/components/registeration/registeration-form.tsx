@@ -50,6 +50,9 @@ const formSchema = z.object({
   category: z.string().min(1, "Please select a category."),
   lastSchoolName: z.string().max(100).optional(),
   referedBy: z.string().max(60).optional(),
+  consent: z.boolean().refine((val) => val === true, {
+    message: "Please confirm consent before submitting.",
+  }),
 });
 
 const CLASS_OPTIONS = [
@@ -90,6 +93,7 @@ const RegisterationForm = () => {
       category: "",
       lastSchoolName: "",
       referedBy: "",
+      consent: false,
     },
   });
 
@@ -465,6 +469,33 @@ const RegisterationForm = () => {
                   )}
                 />
               </div>
+
+              {/* Privacy Notice & Consent */}
+              <FormField
+                control={form.control}
+                name="consent"
+                render={({ field }) => (
+                  <FormItem className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                    <div className="flex items-start gap-3">
+                      <FormControl>
+                        <input
+                          type="checkbox"
+                          checked={field.value}
+                          onChange={(e) => field.onChange(e.target.checked)}
+                          className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 text-[#3B2565] focus:ring-[#3B2565]"
+                        />
+                      </FormControl>
+                      <FormLabel className="text-xs leading-relaxed text-slate-600 font-normal cursor-pointer">
+                        I consent to Beersheba Senior Secondary School, Haldwani
+                        collecting and using the information submitted in this
+                        form solely to process my admission enquiry and contact
+                        me regarding admissions.
+                      </FormLabel>
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
               <div className="pt-2">
                 <button

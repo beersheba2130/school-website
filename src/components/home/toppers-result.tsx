@@ -66,8 +66,10 @@ const ToppersResult = ({ initialData }: { initialData?: any }) => {
     <section className="container mx-auto px-4 py-10 lg:py-16 bg-[#FDFCFE]">
       <div className="text-center mb-10">
         <Heading3 title="Our Outstanding Results" />
-        <p className="text-gray-500 max-w-2xl mx-auto mt-3 text-sm font-medium italic">
-          &quot;Excellence is not a destination, it&apos;s a continuous journey.&quot;
+        <p className="text-gray-500 max-w-2xl mx-auto mt-3 text-sm font-medium">
+          Selected achievers from CBSE Board Examinations (Class X &amp; XII).
+          Please contact the school office for complete cohort statistics and
+          yearly result archives.
         </p>
       </div>
 

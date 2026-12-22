@@ -1,4 +1,3 @@
-import AccountDetails from "@/components/academics/account-details";
 import Sessions from "@/components/academics/sessions";
 import TransferCertificate from "@/components/academics/transfer-certificate";
 import Uniform from "@/components/academics/uniform";

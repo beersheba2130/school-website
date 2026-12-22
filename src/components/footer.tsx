@@ -149,6 +149,14 @@ const Footer = () => {
                   Disclosure
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/inclusive-learning"
+                  className="transition-colors hover:text-[#3B2565]"
+                >
+                  Inclusive Learning
+                </Link>
+              </li>
             </ul>
           </div>
 

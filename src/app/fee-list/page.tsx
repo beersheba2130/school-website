@@ -1,6 +1,7 @@
 import React from "react";
 import { poppins } from "@/utils/font";
 import { GraduationCap, BookOpen, Shield, Activity, BadgeIndianRupee, Info, Phone, Sparkles } from "lucide-react";
+import AccountDetails from "@/components/academics/account-details";
 
 const FEE_DATA = [
   {
@@ -195,6 +196,9 @@ const FeeListPage = () => {
             </p>
           </div>
         </div>
+
+        {/* Official Bank Account Details & Verification Notice */}
+        <AccountDetails />
 
       </div>
     </main>

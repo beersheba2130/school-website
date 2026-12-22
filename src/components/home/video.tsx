@@ -1,6 +1,4 @@
-import Heading2 from "../heading2";
 import VideoCard from "./video-card";
-import { Button } from "../ui/button";
 import Link from "next/link";
 import {
   Carousel,
@@ -10,9 +8,9 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import Image from "next/image";
-import { Card, CardContent } from "../ui/card";
+import { ArrowRight, Award, BookOpen, Sparkles } from "lucide-react";
+import { poppins } from "@/utils/font";
 
-// Define the Featured item type for better type safety
 type FeaturedItem = {
   id: string;
   newsHeading: string;
@@ -20,101 +18,149 @@ type FeaturedItem = {
 };
 
 const Video = ({ featured }: { featured: FeaturedItem[] }) => {
+  const legacyYears = new Date().getFullYear() - 1977;
+
   return (
-    <section className="relative mt-8 mb-12 lg:mb-16 overflow-hidden">
-      {/* Dynamic Mesh Background */}
-      <div className="absolute inset-x-0 top-0 bottom-0 -z-20 bg-[#FDFCFE]" />
-      <div className="absolute top-0 right-0 w-[50%] h-full bg-gradient-to-l from-[#3B2565]/5 to-transparent -z-10" />
-      <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#DED4F2]/30 rounded-full blur-3xl -z-10" />
-      <div className="absolute top-1/2 left-0 w-64 h-64 bg-[#E74040]/5 rounded-full blur-3xl -z-10" />
-      
-      {/* Dot Pattern Overlay */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none -z-10" style={{ backgroundImage: 'radial-gradient(#3B2565 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
+    <section
+      className={`${poppins.className} relative bg-gradient-to-b from-[#FDFBFF] via-[#F9F6FF] to-[#FDFBFF] py-14 lg:py-20`}
+    >
+      <div className="mx-auto max-w-7xl px-4 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left Column */}
+          <div className="space-y-6 text-center lg:col-span-6 lg:text-left">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#EBE4F9] bg-[#F3EEFC] px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#3B2565]">
+              <Sparkles className="h-3.5 w-3.5 text-[#E8524B]" />
+              <span>Est. 1977 • Haldwani, Uttarakhand</span>
+            </div>
 
-      <div className="container mx-auto px-4 py-8 lg:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          {/* Main Content Column */}
-          <div className="lg:col-span-7 text-center lg:text-left">
-            <div className="space-y-5 lg:space-y-7 max-w-2xl mx-auto lg:mx-0">
-              <div className="relative">
-                <Heading2
-                  title="Leading School in City Since 1977"
-                  className="text-2xl sm:text-3xl lg:text-5xl font-black text-[#3B2565] leading-[1.1]"
-                />
+            <div>
+              <h2 className="text-3xl font-extrabold leading-[1.15] tracking-tight text-[#3B2565] sm:text-4xl lg:text-5xl">
+                Leading School{" "}
+                <span className="text-[#E8524B]">in City</span> Since 1977
+              </h2>
+              <div className="mx-auto mt-4 h-1 w-14 rounded-full bg-[#E8524B] lg:mx-0" />
+            </div>
+
+            <p className="mx-auto max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base lg:mx-0">
+              Empowering Minds, Inspiring Futures: Since 1977, Beersheba School
+              in Haldwani has been a beacon of educational excellence. With a
+              rich legacy spanning over four decades, we shape tomorrow&apos;s
+              leaders through academic rigor and holistic development.
+            </p>
+
+            {/* 3 Mini Stat Cards */}
+            <div className="grid grid-cols-3 gap-3 pt-1">
+              <div className="rounded-xl border border-[#EBE4F9] bg-white p-3.5 text-center shadow-sm lg:text-left">
+                <p className="text-xl font-extrabold text-[#3B2565] sm:text-2xl">
+                  {legacyYears}+
+                </p>
+                <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+                  Years of Legacy
+                </p>
               </div>
-
-              <p className="text-gray-500 text-sm lg:text-base leading-relaxed font-medium">
-                Empowering Minds, Inspiring Futures: Since 1977, Beersheba School in
-                Haldwani has been a beacon of educational excellence. With a rich
-                legacy spanning over four decades, we shape tomorrow&apos;s leaders
-                through academic rigor and holistic development.
-              </p>
-
-              <div className="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
-                <Link href={"/news-event"}>
-                  <Button className="bg-[#3B2565] hover:bg-[#2A1a4a] text-white px-8 h-12 rounded-2xl transition-all shadow-xl shadow-[#3B2565]/20 text-sm font-bold active:scale-95">
-                    Explore Highlights
-                  </Button>
-                </Link>
+              <div className="rounded-xl border border-[#EBE4F9] bg-white p-3.5 text-center shadow-sm lg:text-left">
+                <div className="flex items-center justify-center gap-1.5 lg:justify-start">
+                  <BookOpen className="h-4 w-4 text-[#E8524B]" />
+                  <p className="text-lg font-extrabold text-[#3B2565] sm:text-xl">
+                    CBSE
+                  </p>
+                </div>
+                <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+                  Affiliated Curriculum
+                </p>
               </div>
+              <div className="rounded-xl border border-[#EBE4F9] bg-white p-3.5 text-center shadow-sm lg:text-left">
+                <div className="flex items-center justify-center gap-1.5 lg:justify-start">
+                  <Award className="h-4 w-4 text-[#E8524B]" />
+                  <p className="text-lg font-extrabold text-[#3B2565] sm:text-xl">
+                    K–XII
+                  </p>
+                </div>
+                <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+                  Holistic Focus
+                </p>
+              </div>
+            </div>
+
+            {/* CTA Row */}
+            <div className="flex flex-wrap items-center justify-center gap-5 pt-2 lg:justify-start">
+              <Link
+                href="/news-event"
+                className="inline-flex items-center gap-2 rounded-full bg-[#3B2565] px-7 py-3 text-sm font-semibold text-white shadow-md transition-colors hover:bg-[#2a1a4a]"
+              >
+                Explore Highlights
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3B2565] transition-colors hover:text-[#E8524B]"
+              >
+                Discover Our Story
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
 
-          {/* Carousel Column */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative z-10">
-              <Carousel className="w-full max-w-[300px] sm:max-w-[340px] mx-auto lg:mr-0 group">
-                <div className="absolute -inset-4 bg-[#3B2565]/5 rounded-[3rem] -z-10 blur-xl group-hover:bg-[#3B2565]/10 transition-colors duration-500" />
+          {/* Right Column - Campus Highlights Carousel */}
+          <div className="lg:col-span-6">
+            <div className="mx-auto max-w-md rounded-3xl border border-[#EBE4F9] bg-white p-5 shadow-lg lg:mr-0 lg:max-w-lg">
+              <Carousel opts={{ align: "start", loop: true }} className="w-full">
                 <CarouselContent>
-                  {featured.length > 0 ? featured.map((item, index) => (
-                    <CarouselItem key={item.id}>
-                      <Card className="border-none shadow-2xl rounded-[2.5rem] overflow-hidden bg-white cursor-pointer ring-1 ring-black/5">
-                        <CardContent className="p-0">
-                          <div className="relative h-64 sm:h-72 overflow-hidden bg-gray-50">
-                             <Image
+                  {featured.length > 0 ? (
+                    featured.map((item, index) => (
+                      <CarouselItem key={item.id}>
+                        <div className="space-y-4">
+                          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-50">
+                            <Image
                               src={item.newsImage.url}
                               alt={`Featured news: ${item.newsHeading}`}
                               fill
                               priority={index === 0}
-                              className="object-contain p-4 transition-transform duration-700 hover:scale-105"
+                              className="object-contain p-2 transition-transform duration-500 hover:scale-105"
                             />
                           </div>
-                          <div className="p-5 text-center bg-white">
+                          <div>
                             <Link href={`/news-event/${item.id}`}>
-                              <p className="text-base font-bold text-[#3B2565] line-clamp-2 hover:text-[#E74040] transition-colors leading-tight mb-2">
-                                 {item.newsHeading}
-                              </p>
-                              <span className="inline-block text-[9px] font-black uppercase tracking-[0.15em] text-[#E74040] px-3 py-1 bg-[#E74040]/5 rounded-lg group-hover/btn:bg-[#E74040] group-hover/btn:text-white transition-all">
-                                👉 More Details
-                              </span>
+                              <h3 className="line-clamp-2 text-lg font-bold leading-snug text-[#3B2565] transition-colors hover:text-[#E8524B]">
+                                {item.newsHeading}
+                              </h3>
+                            </Link>
+                            <Link
+                              href={`/news-event/${item.id}`}
+                              className="mt-2 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#E8524B] hover:underline"
+                            >
+                              More Details
+                              <ArrowRight className="h-3.5 w-3.5" />
                             </Link>
                           </div>
-                        </CardContent>
-                      </Card>
-                    </CarouselItem>
-                  )) : (
+                        </div>
+                      </CarouselItem>
+                    ))
+                  ) : (
                     <CarouselItem>
-                      <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-white p-20 text-center">
-                         <p className="text-gray-400 font-medium italic">Discover our highlights</p>
-                      </Card>
+                      <div className="flex h-64 items-center justify-center rounded-2xl bg-slate-50 text-sm italic text-slate-400">
+                        Discover our highlights
+                      </div>
                     </CarouselItem>
                   )}
                 </CarouselContent>
-                
-                {/* Refined Navigation */}
-                <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 lg:left-auto lg:right-0 lg:translate-x-0 flex gap-4">
-                   <CarouselPrevious className="static translate-x-0 translate-y-0 h-10 w-10 border-[#3B2565]/10 bg-white/80 backdrop-blur-md hover:border-[#3B2565] hover:bg-[#3B2565] hover:text-white transition-all shadow-lg" />
-                   <CarouselNext className="static translate-x-0 translate-y-0 h-10 w-10 border-[#3B2565]/10 bg-white/80 backdrop-blur-md hover:border-[#3B2565] hover:bg-[#3B2565] hover:text-white transition-all shadow-lg" />
+
+                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                    Campus Highlights
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <CarouselPrevious className="static h-9 w-9 translate-x-0 translate-y-0 border-[#EBE4F9] bg-white text-[#3B2565] hover:bg-[#3B2565] hover:text-white" />
+                    <CarouselNext className="static h-9 w-9 translate-x-0 translate-y-0 border-[#EBE4F9] bg-white text-[#3B2565] hover:bg-[#3B2565] hover:text-white" />
+                  </div>
                 </div>
               </Carousel>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Feature Cards Grid */}
-      <div className="container mx-auto px-4 mt-16 mb-8 relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        {/* 4-Card Feature Row */}
+        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           <VideoCard
             title="Modern Campus"
             desc="Innovative learning spaces designed for academic growth."
@@ -122,10 +168,10 @@ const Video = ({ featured }: { featured: FeaturedItem[] }) => {
             link="/image-gallery/cm5mnfbsx02mx07o1cneh7g2p"
           />
           <VideoCard
-            title="Expert Faculty"
-            desc="Passionate educators committed to student success."
+            title="Dedicated Faculty"
+            desc="Educators guiding students through academics and character building."
             source="/assets/image/icon cool-icon-l22.svg"
-            link="/image-gallery/cm5mnegp902d807o727z5rmcy"
+            link="/message"
           />
           <VideoCard
             title="Rich Library"
@@ -134,10 +180,10 @@ const Video = ({ featured }: { featured: FeaturedItem[] }) => {
             link="/image-gallery/cm5moi6bh037107o75b1f654h"
           />
           <VideoCard
-            title="Smart Learning"
-            desc="Next-gen technology integrated into every classroom."
+            title="Digital & STEM"
+            desc="Computer lab and hands-on Robotics & STEM sessions supporting practical learning."
             source="/assets/image/icon cool-icon-l28.svg"
-            link="/image-gallery/cm5moitf803ei07o1bwivnwd7"
+            link="/facility"
           />
         </div>
       </div>

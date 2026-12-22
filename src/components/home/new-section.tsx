@@ -1,7 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 import Heading2 from "../heading2";
 import { poppins } from "@/utils/font";
+import { ArrowRight, Phone } from "lucide-react";
 
 const NewSection = () => {
   return (
@@ -21,7 +23,7 @@ const NewSection = () => {
         </div>
       </div>
 
-      <div className="text-center lg:text-left order-1 lg:order-2 space-y-4">
+      <div className="text-center lg:text-left order-1 lg:order-2 space-y-5">
         <div className="space-y-1">
           <p className={`${poppins.className} text-xl lg:text-2xl font-black text-[#DB2F2F] uppercase tracking-tight`}>
             Embracing Every Voice
@@ -30,15 +32,28 @@ const NewSection = () => {
         </div>
 
         <p className="text-gray-600 text-base lg:text-lg leading-relaxed font-medium">
-          At Beersheba, we believe in the power of every child&apos;s potential. Our specialized
-          program for deaf and hard-of-hearing students creates a vibrant, barrier-free
-          environment where communication flourishes in all forms. Through innovative
-          teaching methods and cutting-edge technology, we nurture these bright minds,
-          helping them express themselves confidently and achieve their dreams. Here, every
-          gesture speaks volumes, and every milestone is celebrated with joy. Join our
-          inclusive community where diversity is our strength, and every child&apos;s unique voice
-          is heard and valued.
+          At Beersheba, we value every child&apos;s potential. Our dedicated program for
+          deaf and hard-of-hearing students focuses on supportive communication,
+          inclusive participation, and individualized attention so every learner can
+          build confidence and thrive alongside their peers.
         </p>
+
+        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+          <Link
+            href="/inclusive-learning"
+            className="inline-flex items-center gap-2 rounded-full bg-[#3B2565] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2a1a4a]"
+          >
+            Program Details &amp; Support
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/contact-us"
+            className="inline-flex items-center gap-2 rounded-full border border-[#3B2565]/25 px-6 py-3 text-sm font-semibold text-[#3B2565] transition-colors hover:bg-[#3B2565]/5"
+          >
+            <Phone className="h-4 w-4" />
+            Speak With Our Office
+          </Link>
+        </div>
       </div>
     </section>
   );
